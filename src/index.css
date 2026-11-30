@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #f7f9f8;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eef3f0;
+  --bg-inverse: #0d1f18;
+  --text-primary: #0d1f18;
+  --text-secondary: #3a4d45;
+  --text-muted: #4f635b;
+  --text-inverse: #ffffff;
+  --border-subtle: rgba(13, 31, 24, 0.12);
+  --accent-primary: #0f6b43;
+  --accent-primary-hover: #0b5233;
+  --accent-on-primary: #ffffff;
+  --accent-soft: #e6f4ed;
+  --accent-highlight: #0f6b43;
+}
+
+html.dark {
+  --bg-canvas: #08120e;
+  --bg-surface: #10211a;
+  --bg-surface-alt: #162b22;
+  --bg-inverse: #040a07;
+  --text-primary: #f1f7f4;
+  --text-secondary: #c5d6ce;
+  --text-muted: #98b0a5;
+  --text-inverse: #f1f7f4;
+  --border-subtle: rgba(241, 247, 244, 0.14);
+  --accent-primary: #22c57e;
+  --accent-primary-hover: #34d38e;
+  --accent-on-primary: #061810;
+  --accent-soft: rgba(34, 197, 126, 0.14);
+  --accent-highlight: #6ee7b7;
+}
+
+html.high-contrast {
+  --bg-canvas: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-surface-alt: #141414;
+  --bg-inverse: #000000;
+  --text-primary: #ffffff;
+  --text-secondary: #f5f5f5;
+  --text-muted: #ffe600;
+  --text-inverse: #ffffff;
+  --border-subtle: rgba(255, 230, 0, 0.45);
+  --accent-primary: #ffe600;
+  --accent-primary-hover: #fff04d;
+  --accent-on-primary: #000000;
+  --accent-soft: rgba(255, 230, 0, 0.14);
+  --accent-highlight: #ffe600;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile / accessible hatch patterns for color-independent identification */
+.pattern-diagonal {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    currentColor,
+    currentColor 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+.pattern-horizontal {
+  background-image: repeating-linear-gradient(
+    0deg,
+    currentColor,
+    currentColor 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+.pattern-dots {
+  background-image: radial-gradient(currentColor 1.75px, transparent 1.75px);
+  background-size: 7px 7px;
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(to right, currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, currentColor 1.5px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+
+.pattern-waves {
+  background-image: repeating-linear-gradient(
+    45deg,
+    currentColor,
+    currentColor 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  ),
+  repeating-linear-gradient(
+    -45deg,
+    currentColor,
+    currentColor 1.5px,
+    transparent 1.5px,
+    transparent 6px
+  );
+}
+
+.pattern-circuit {
+  background-image:
+    radial-gradient(currentColor 1.5px, transparent 1.5px),
+    linear-gradient(to right, currentColor 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

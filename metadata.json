@@ -1,0 +1,6 @@
+{
+  "name": "EcoAcess Manaus",
+  "description": "EcoAcess Manaus: Acessibilidade e Inteligência Artificial no Descarte de Resíduos — Solução móvel com MobileNetV3, TensorFlow Lite, ColorADD e Algoritmo de Dijkstra para coleta seletiva inclusiva em Manaus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
