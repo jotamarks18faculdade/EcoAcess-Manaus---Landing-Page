@@ -66,8 +66,9 @@ export function Footer({ onOpenDownload }: FooterProps) {
             <dl className="mt-4 space-y-3 text-sm">
               <div>
                 <dt className="text-xs text-white/65">Projeto desenvolvido por</dt>
-                <dd className="mt-0.5 font-medium text-white">
-                  José Maria de Souza Marques e Lenarth Lemos Lustosa
+                <dd className="mt-0.5 flex flex-col gap-0.5 font-medium text-white">
+                  <span>José Maria de Souza Marques</span>
+                  <span>Lenarth Lemos Lustosa</span>
                 </dd>
               </div>
               <div>
@@ -125,7 +126,10 @@ export function Footer({ onOpenDownload }: FooterProps) {
 
         <div className="flex flex-col justify-between gap-3 pt-8 text-xs text-white/65 sm:flex-row sm:items-center">
           <p>EcoAcess Manaus · Bacharelado em Ciência da Computação · CEUNI – FAMETRO</p>
-          <p>Manaus – AM · 2026</p>
+          <p>
+            Manaus – AM · 2026 ·{' '}
+            <span className="font-semibold text-white/90">Jota Marks Soluções</span>
+          </p>
         </div>
       </div>
     </footer>
