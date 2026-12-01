@@ -2,43 +2,45 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  --bg-canvas: #f7f9f8;
+  --bg-canvas: #f3f5f1;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #eef3f0;
-  --bg-inverse: #0d1f18;
-  --text-primary: #0d1f18;
-  --text-secondary: #3a4d45;
-  --text-muted: #4f635b;
-  --text-inverse: #ffffff;
-  --border-subtle: rgba(13, 31, 24, 0.12);
-  --accent-primary: #0f6b43;
-  --accent-primary-hover: #0b5233;
+  --bg-surface-alt: #e7ece6;
+  --bg-inverse: #071510;
+  --text-primary: #091a14;
+  --text-secondary: #34473f;
+  --text-muted: #52665d;
+  --text-inverse: #f3f5f1;
+  --border-subtle: rgba(9, 26, 20, 0.13);
+  --accent-primary: #0b6e46;
+  --accent-primary-hover: #085435;
   --accent-on-primary: #ffffff;
-  --accent-soft: #e6f4ed;
-  --accent-highlight: #0f6b43;
+  --accent-soft: rgba(11, 110, 70, 0.1);
+  --accent-highlight: #0b6e46;
+  --accent-warm: #c85a17;
 }
 
 html.dark {
-  --bg-canvas: #08120e;
-  --bg-surface: #10211a;
-  --bg-surface-alt: #162b22;
-  --bg-inverse: #040a07;
-  --text-primary: #f1f7f4;
-  --text-secondary: #c5d6ce;
-  --text-muted: #98b0a5;
-  --text-inverse: #f1f7f4;
-  --border-subtle: rgba(241, 247, 244, 0.14);
-  --accent-primary: #22c57e;
-  --accent-primary-hover: #34d38e;
-  --accent-on-primary: #061810;
-  --accent-soft: rgba(34, 197, 126, 0.14);
-  --accent-highlight: #6ee7b7;
+  --bg-canvas: #071510;
+  --bg-surface: #0d2019;
+  --bg-surface-alt: #142b22;
+  --bg-inverse: #040c09;
+  --text-primary: #f0f5f2;
+  --text-secondary: #c1d3ca;
+  --text-muted: #8fa89c;
+  --text-inverse: #f0f5f2;
+  --border-subtle: rgba(240, 245, 242, 0.14);
+  --accent-primary: #24c481;
+  --accent-primary-hover: #38d693;
+  --accent-on-primary: #05160f;
+  --accent-soft: rgba(36, 196, 129, 0.12);
+  --accent-highlight: #5fe3a8;
+  --accent-warm: #f28c45;
 }
 
 html.high-contrast {
@@ -50,12 +52,13 @@ html.high-contrast {
   --text-secondary: #f5f5f5;
   --text-muted: #ffe600;
   --text-inverse: #ffffff;
-  --border-subtle: rgba(255, 230, 0, 0.45);
+  --border-subtle: rgba(255, 230, 0, 0.5);
   --accent-primary: #ffe600;
   --accent-primary-hover: #fff04d;
   --accent-on-primary: #000000;
   --accent-soft: rgba(255, 230, 0, 0.14);
   --accent-highlight: #ffe600;
+  --accent-warm: #ffe600;
 }
 
 @layer base {

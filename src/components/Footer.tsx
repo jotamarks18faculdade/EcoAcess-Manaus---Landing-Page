@@ -107,6 +107,11 @@ export function Footer({ onOpenDownload }: FooterProps) {
                   Tecnologia &amp; Metodologia
                 </a>
               </li>
+              <li>
+                <a href="#sugestoes" className="transition-colors hover:text-white">
+                  Sugestões &amp; Evolução
+                </a>
+              </li>
             </ul>
           </div>
         </div>

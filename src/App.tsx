@@ -12,6 +12,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { ImpactSection } from './components/ImpactSection';
 import { SmartDisposalSection } from './components/SmartDisposalSection';
+import { SuggestionsSection } from './components/SuggestionsSection';
 import { TechMethodologySection } from './components/TechMethodologySection';
 
 export type ThemeMode = 'light' | 'dark' | 'high-contrast';
@@ -73,6 +74,7 @@ export default function App() {
           <AccessibilitySection theme={theme} onChangeTheme={setTheme} />
           <ImpactSection />
           <TechMethodologySection />
+          <SuggestionsSection />
         </main>
 
         <Footer onOpenDownload={handleOpenDownload} />

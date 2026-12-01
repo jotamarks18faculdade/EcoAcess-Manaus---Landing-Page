@@ -247,3 +247,109 @@ export const TECH_STACK = [
     specs: 'Sprints Iterativos · Modelagem UML · Validação Real',
   },
 ];
+
+export interface ParticipantSuggestion {
+  category: string;
+  mentions: number;
+  percent: string;
+  quote: string;
+  status: 'Implementado no protótipo' | 'Expansão futura';
+}
+
+export const PARTICIPANT_SUGGESTIONS: ParticipantSuggestion[] = [
+  {
+    category: 'Acessibilidade visual (símbolos, texturas e cores)',
+    mentions: 32,
+    percent: '36,8%',
+    quote: '“Identificação por desenhos e sinais; escrita, textura, sinalizador.”',
+    status: 'Implementado no protótipo',
+  },
+  {
+    category: 'Aplicativo acessível com localização de pontos',
+    mentions: 18,
+    percent: '20,7%',
+    quote: '“Aplicativo acessível que indique os pontos de descarte mais próximos.”',
+    status: 'Implementado no protótipo',
+  },
+  {
+    category: 'Educação ambiental e linguagem simples',
+    mentions: 15,
+    percent: '17,2%',
+    quote: '“Educação Ambiental para todos, uma linguagem simples e prática.”',
+    status: 'Implementado no protótipo',
+  },
+  {
+    category: 'Acessibilidade sonora e auditiva',
+    mentions: 14,
+    percent: '16,1%',
+    quote: '“Orientações em áudio e linguagem simples.”',
+    status: 'Implementado no protótipo',
+  },
+  {
+    category: 'Braille e acessibilidade tátil',
+    mentions: 11,
+    percent: '12,6%',
+    quote: '“Identificação por cores, texto, símbolos e braile; coletores acessíveis.”',
+    status: 'Expansão futura',
+  },
+  {
+    category: 'Políticas públicas e infraestrutura urbana',
+    mentions: 9,
+    percent: '10,3%',
+    quote: '“Políticas públicas de incentivo ao uso da coleta seletiva por todos.”',
+    status: 'Expansão futura',
+  },
+  {
+    category: 'Conscientização e inclusão social',
+    mentions: 7,
+    percent: '8,0%',
+    quote: '“Isso ajudaria a cidade a se livrar de problemas como lixões em céu aberto.”',
+    status: 'Implementado no protótipo',
+  },
+];
+
+export const FUTURE_RECOMMENDATIONS = [
+  {
+    number: '01',
+    title: 'Ampliação da rede de PEVs',
+    description:
+      'Expandir a base atual de 30 PEVs modelados em Manaus para incorporar novos ecopontos e cooperativas de catadores.',
+  },
+  {
+    number: '02',
+    title: 'Integração oficial com a SEMULSP',
+    description:
+      'Conectar o sistema diretamente aos serviços públicos municipais para atualização automática de pontos e avisos de coleta agendada.',
+  },
+  {
+    number: '03',
+    title: 'Testes de campo em escala ampliada',
+    description:
+      'Conduzir validações em situações reais de descarte com amostras maiores e mensuração clínica da condição visual dos participantes.',
+  },
+  {
+    number: '04',
+    title: 'Dataset local e Vision Transformers',
+    description:
+      'Ampliar o conjunto de imagens coletadas em Manaus (iluminação e oclusão variáveis) e avaliar arquiteturas modernas como Vision Transformers.',
+  },
+  {
+    number: '05',
+    title: 'Gamificação com Ecopontos e ranking',
+    description:
+      'Expandir o sistema de pontuação por Ecopontos já presente no protótipo com medalhas e rankings comunitários para estimular o engajamento contínuo.',
+  },
+  {
+    number: '06',
+    title: 'Extensão para outras deficiências',
+    description:
+      'Estender a acessibilidade universal além do daltonismo, incorporando suporte aprimorado a Braille, recursos táteis físicos e navegação auditiva completa.',
+  },
+  {
+    number: '07',
+    title: 'Estudos longitudinais de impacto',
+    description:
+      'Monitorar ao longo do tempo o efeito direto do aplicativo sobre a taxa de reciclagem e a mudança de hábitos dos cidadãos manauaras.',
+  },
+];
+

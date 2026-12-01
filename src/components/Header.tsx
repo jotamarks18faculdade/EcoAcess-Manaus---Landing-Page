@@ -7,9 +7,10 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#descarte-ia', label: 'Descarte com IA' },
-  { href: '#acessibilidade', label: 'Acessibilidade' },
+  { href: '#acessibilidade', label: 'Daltonismo' },
   { href: '#impacto-ods', label: 'Impacto ODS' },
   { href: '#tecnologia', label: 'Tecnologia' },
+  { href: '#sugestoes', label: 'Sugestões' },
 ];
 
 export function Header({ onOpenDownload }: HeaderProps) {
