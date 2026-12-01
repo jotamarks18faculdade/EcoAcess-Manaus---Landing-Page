@@ -2,6 +2,7 @@ import { Contrast, Moon, Square, Sun, Volume2 } from 'lucide-react';
 import { motion, useMotionValue, useSpring } from 'motion/react';
 import { useEffect, useState, type MouseEvent } from 'react';
 import type { ThemeMode } from '../App';
+import { ANDROID_RELEASE_URL } from '../data/ecoData';
 import { AppleStoreLogo, GooglePlayLogo } from './StoreLogos';
 
 interface HeroSectionProps {
@@ -167,34 +168,40 @@ export function HeroSection({ onOpenDownload, theme, onChangeTheme }: HeroSectio
               daltonismo.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenDownload('ios')}
-                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-left text-[var(--accent-on-primary)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-primary-hover)] whitespace-nowrap shrink-0 cursor-pointer"
-                aria-label="Baixar EcoAcess Manaus na App Store"
-              >
-                <AppleStoreLogo className="h-5 w-5 shrink-0" />
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[10px] font-normal opacity-85">Baixar na</span>
-                  <span className="text-xs font-semibold tracking-tight">App Store</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenDownload('android')}
-                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-left text-[var(--text-primary)] transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-alt)] whitespace-nowrap shrink-0 cursor-pointer"
-                aria-label="Disponível no Google Play"
+              <a
+                href={ANDROID_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl bg-[var(--accent-primary)] px-4 py-2 text-left text-[var(--accent-on-primary)] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[var(--accent-primary-hover)] whitespace-nowrap shrink-0"
+                aria-label="Baixar versão Android (v1.0.0) referente à Google Play"
               >
                 <GooglePlayLogo className="h-5 w-5 shrink-0" />
                 <span className="flex flex-col leading-tight">
-                  <span className="text-[10px] font-normal text-[var(--text-muted)]">
-                    Disponível no
-                  </span>
+                  <span className="text-[10px] font-normal opacity-85">Disponível no</span>
                   <span className="text-xs font-semibold tracking-tight">Google Play</span>
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onOpenDownload('ios')}
+                className="inline-flex min-h-[50px] items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-left text-[var(--text-primary)] transition-transform duration-150 hover:-translate-y-0.5 hover:border-[var(--accent-primary)] hover:bg-[var(--bg-surface-alt)] whitespace-nowrap shrink-0 cursor-pointer"
+                aria-label="App Store — Em breve"
+              >
+                <AppleStoreLogo className="h-5 w-5 shrink-0 opacity-75" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[10px] font-normal text-[var(--text-muted)]">
+                    Em breve
+                  </span>
+                  <span className="text-xs font-semibold tracking-tight">App Store</span>
                 </span>
               </button>
             </div>
+            <p className="mt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+              O botão Google Play abre o <strong className="text-[var(--text-secondary)]">GitHub</strong>{' '}
+              — plataforma oficial onde hospedamos o código e o arquivo instalador (APK v1.0.0) do
+              aplicativo.
+            </p>
           </div>
         </motion.div>
 

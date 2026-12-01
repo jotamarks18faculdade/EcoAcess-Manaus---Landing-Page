@@ -1,5 +1,6 @@
-import { CheckCircle2, Smartphone, X } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Smartphone, X } from 'lucide-react';
 import { useEffect } from 'react';
+import { ANDROID_RELEASE_URL } from '../data/ecoData';
 import { AppleStoreLogo, GooglePlayLogo } from './StoreLogos';
 
 interface DownloadModalProps {
@@ -43,7 +44,7 @@ export function DownloadModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-[var(--accent-highlight)]">
-              EcoAcess Manaus Mobile
+              EcoAcess Manaus Mobile · v1.0.0
             </p>
             <h2
               id="download-modal-title"
@@ -67,18 +68,6 @@ export function DownloadModal({
         <div className="mt-5 grid grid-cols-2 gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1">
           <button
             type="button"
-            onClick={() => onSelectPlatform('ios')}
-            className={`flex min-h-[42px] items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
-              isIos
-                ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
-                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            <AppleStoreLogo className="h-4 w-4" />
-            <span>iOS (App Store)</span>
-          </button>
-          <button
-            type="button"
             onClick={() => onSelectPlatform('android')}
             className={`flex min-h-[42px] items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
               !isIos
@@ -87,7 +76,19 @@ export function DownloadModal({
             }`}
           >
             <GooglePlayLogo className="h-4 w-4" />
-            <span>Android (Google Play)</span>
+            <span>Google Play (v1.0.0)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectPlatform('ios')}
+            className={`flex min-h-[42px] items-center justify-center gap-2 rounded-md text-sm font-semibold transition-colors cursor-pointer ${
+              isIos
+                ? 'bg-[var(--accent-primary)] text-[var(--accent-on-primary)]'
+                : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <AppleStoreLogo className="h-4 w-4" />
+            <span>App Store (Em breve)</span>
           </button>
         </div>
 
@@ -100,13 +101,13 @@ export function DownloadModal({
             <div>
               <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
                 {isIos
-                  ? 'Versão iOS · React Native & Expo'
-                  : 'Versão Android · React Native & TensorFlow Lite'}
+                  ? 'App Store (iOS) — Em breve'
+                  : 'Google Play / Android · Disponível via GitHub (v1.0.0)'}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--text-secondary)]">
                 {isIos
-                  ? 'Compatível com iOS 15+ e CoreML / TensorFlow Lite para classificação on-device, símbolos ColorADD e navegação por voz.'
-                  : 'Compatível com Android 10+ com aceleração local TensorFlow Lite (modelo MobileNetV3 de 5 MB), retorno vibratório e GPS.'}
+                  ? 'A publicação na App Store para iOS está prevista para breve. Enquanto isso, a versão v1.0.0 para Android já está disponível para download via GitHub.'
+                  : 'Ao clicar para baixar, você será levado ao GitHub — plataforma oficial onde o projeto guarda seu código-fonte e versões de lançamento. Na página que abrir, role até "Assets" e toque no arquivo .apk para instalar no Android.'}
               </p>
             </div>
           </div>
@@ -124,7 +125,7 @@ export function DownloadModal({
                 className="h-4 w-4 shrink-0 text-[var(--accent-highlight)]"
                 aria-hidden="true"
               />
-              Símbolos ColorADD, hachuras táteis e contraste WCAG 2.1 AA
+              Símbolos ColorADD, hachuras táteis e contraste WCAG 2.1 AA para daltonismo
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2
@@ -136,17 +137,36 @@ export function DownloadModal({
           </ul>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-[var(--text-muted)]">
             Projeto acadêmico · CEUNI – FAMETRO (Manaus, 2026)
           </p>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[42px] rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-sm font-semibold text-[var(--accent-on-primary)] transition-colors hover:bg-[var(--accent-primary-hover)] cursor-pointer"
-          >
-            Entendido
-          </button>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {isIos ? (
+              <span className="inline-flex min-h-[42px] items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-muted)]">
+                App Store: Em breve
+              </span>
+            ) : (
+              <a
+                href={ANDROID_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2 text-sm font-semibold text-[var(--accent-on-primary)] transition-colors hover:bg-[var(--accent-primary-hover)] whitespace-nowrap shrink-0"
+              >
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Baixar no GitHub (v1.0.0)</span>
+              </a>
+            )}
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[42px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-alt)] cursor-pointer"
+            >
+              Fechar
+            </button>
+          </div>
         </div>
       </div>
     </div>

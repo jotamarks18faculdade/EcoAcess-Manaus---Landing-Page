@@ -1,3 +1,6 @@
+export const ANDROID_RELEASE_URL =
+  'https://github.com/jotamarks18faculdade/EcoAcessManaus/releases/tag/v1.0.0';
+
 export type WasteCategoryId =
   | 'plastico'
   | 'vidro'

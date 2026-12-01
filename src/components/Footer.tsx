@@ -1,3 +1,4 @@
+import { ANDROID_RELEASE_URL } from '../data/ecoData';
 import { AppleStoreLogo, GooglePlayLogo } from './StoreLogos';
 
 interface FooterProps {
@@ -23,32 +24,38 @@ export function Footer({ onOpenDownload }: FooterProps) {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenDownload('ios')}
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-left text-white transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 cursor-pointer"
-                aria-label="Baixar na App Store"
-              >
-                <AppleStoreLogo className="h-5 w-5 shrink-0" />
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[10px] text-white/70">Baixar na</span>
-                  <span className="text-xs font-semibold">App Store</span>
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenDownload('android')}
-                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/25 bg-white/5 px-4 py-2 text-left text-white transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 cursor-pointer"
-                aria-label="Disponível no Google Play"
+              <a
+                href={ANDROID_RELEASE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-left text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
+                aria-label="Baixar versão Android (v1.0.0) referente à Google Play"
               >
                 <GooglePlayLogo className="h-5 w-5 shrink-0" />
                 <span className="flex flex-col leading-tight">
-                  <span className="text-[10px] text-white/70">Disponível no</span>
+                  <span className="text-[10px] text-white/75">Disponível no</span>
                   <span className="text-xs font-semibold">Google Play</span>
+                </span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => onOpenDownload('ios')}
+                className="inline-flex min-h-[46px] items-center gap-2.5 rounded-lg border border-white/20 bg-white/5 px-4 py-2 text-left text-white transition-colors hover:bg-white/15 whitespace-nowrap shrink-0 cursor-pointer"
+                aria-label="App Store — Em breve"
+              >
+                <AppleStoreLogo className="h-5 w-5 shrink-0 opacity-75" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[10px] text-white/65">Em breve</span>
+                  <span className="text-xs font-semibold">App Store</span>
                 </span>
               </button>
             </div>
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-white/65">
+              O botão Google Play direciona para o <strong className="text-white/85">GitHub</strong>,
+              plataforma onde ficam hospedados o código aberto e o instalador Android (v1.0.0) do
+              projeto.
+            </p>
           </div>
 
           {/* Academic Credits */}
